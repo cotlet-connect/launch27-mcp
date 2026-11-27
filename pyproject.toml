@@ -1,0 +1,29 @@
+[project]
+name = "launch27-mcp"
+version = "1.1.0"
+description = "Connect Launch27 to Claude Code, ChatGPT and any AI agent through Cotlet.dev, a hosted MCP server. No Launch27 API key needed."
+readme = "README.md"
+license = "Elastic-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Cotlet.dev", email = "contact@cotlet.dev" }]
+keywords = ["launch27", "launch27 api", "launch27 mcp", "mcp server", "claude", "chatgpt", "ai agent", "cotlet"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Office/Business"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://cotlet.dev/integrations/mcp/launch27?utm_source=pypi&utm_medium=package&utm_campaign=launch27"
+Source = "https://github.com/cotlet-connect/launch27-mcp"
+
+[project.scripts]
+launch27-mcp = "launch27_agent:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel.force-include]
+"launch27_agent.py" = "launch27_agent.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["launch27_agent.py", "README.md", "LICENSE", "mcp.json", "Dockerfile", "glama.json", "skills", "examples", ".cursor"]
