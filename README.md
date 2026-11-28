@@ -115,6 +115,80 @@ python3 launch27_agent.py tools     # list Cotlet.dev tools
 python3 launch27_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in Launch27
+
+These are real jobs Launch27 users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in Launch27 account.
+
+### Bookings and teams
+
+#### Can ChatGPT or Claude handle assigning new bookings to teams in Launch27 for me?
+
+Yes. With Cotlet, your agent lists this week's new bookings in your Launch27 account with no team assigned and suggests a team for each from the regions and availability you set. Nothing is assigned until you say yes.
+
+Ask your agent: "List this week's new Launch27 bookings with no team assigned, and suggest a team for each from the regions and availability set. Assign only after I say yes."
+
+As an API endpoint: Yes. Save the unassigned-bookings check as an endpoint in Cotlet and call it every evening from n8n, Make or Zapier.
+
+#### Can ChatGPT or Claude handle reschedules and change requests in one list in Launch27 for me?
+
+Yes. Launch27's Zapier app has booking triggers only, no actions. With Cotlet, your agent reads the Bookings activity in your account and lists what changed, was rescheduled or cancelled in the last 48 hours, with the customer and team, so you can warn the teams.
+
+Ask your agent: "List Launch27 bookings changed, rescheduled or cancelled in the last 48 hours with the customer and team, so I can warn the teams."
+
+As an API endpoint: Yes. Save the change list as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier to message the teams.
+
+#### Can ChatGPT or Claude handle a daily summary of new bookings in Launch27 for me?
+
+Yes. Launch27's Zapier app can trigger on bookings but has no actions. With Cotlet, your agent reads yesterday's new bookings in your account and lists date, address, frequency and price with the total value.
+
+Ask your agent: "List yesterday's new Launch27 bookings with date, address, frequency and price, and the total value."
+
+As an API endpoint: Yes. Save the summary as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier to send it to email or Slack.
+
+### Customers and recurring cleans
+
+#### Can ChatGPT or Claude handle turning one-time cleans into recurring ones in Launch27 for me?
+
+Yes. With Cotlet, your agent reads the Customers and Bookings in your Launch27 account, finds one-time customers cleaned in the last 30 days with no recurring booking and drafts an offer for each. Nothing is sent until you say yes.
+
+Ask your agent: "Find Launch27 one-time customers cleaned in the last 30 days with no recurring booking and draft a recurring-clean offer for each."
+
+As an API endpoint: Yes. Save the customer list as an endpoint in Cotlet and call it every Monday from n8n, Make or Zapier.
+
+#### Can ChatGPT or Claude handle moving my customer list from Launch27 to a CRM or sheet?
+
+Yes. Launch27 exports customers to CSV and its Zapier app has a new-customer trigger. With Cotlet, your agent narrows the list to customers with a booking this year and adds email, phone, frequency and last booking date to your sheet or CRM. Nothing is added until you say yes.
+
+Ask your agent: "Put all Launch27 customers with a booking this year into my Google Sheet with email, phone, frequency and last booking date."
+
+As an API endpoint: Yes. Save the customer read as an endpoint in Cotlet that returns the rows as JSON, and call it monthly from n8n or Make to update your CRM.
+
+### Payments and team pay
+
+#### Can ChatGPT or Claude handle unpaid and failed payments in Launch27 for me?
+
+Yes. With Cotlet, your agent reads the Payments in your Launch27 account and lists completed bookings with no payment or a failed Stripe charge, with the customer and the amount. It only reads, so nothing changes in Launch27 or Stripe.
+
+Ask your agent: "List completed Launch27 bookings with no payment or a failed Stripe charge, with the customer and amount."
+
+As an API endpoint: Yes. Save the unpaid list as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier to post it to Slack.
+
+#### Can ChatGPT or Claude handle cleaner pay per period in Launch27 for me?
+
+Yes. Launch27 exports team payments to CSV from Pay Teams. With Cotlet, your agent works out each team's pay for the last period from completed bookings and shows the totals as a table you can export. It only reads.
+
+Ask your agent: "Calculate each Launch27 team's pay for the last pay period from completed bookings and show the totals in a table I can export."
+
+As an API endpoint: Yes. Save the pay calculation as an endpoint in Cotlet and call it at the end of each pay period from n8n, Make or a script.
+
+#### Can ChatGPT or Claude handle checking referral and promo codes in Launch27 for me?
+
+Yes. With Cotlet, your agent reads the Promotions and Bookings in your Launch27 account and lists the promo and referral codes used this month, how many bookings each brought and what discount it cost. It only reads.
+
+Ask your agent: "List Launch27 promo and referral codes used this month, how many bookings each brought and what discount it cost."
+
+As an API endpoint: Yes. Save the code report as an endpoint in Cotlet and call it on the first of each month from n8n, Make or Zapier.
+
 ## Questions from Launch27 users
 
 **Does Launch27 have an API?**
